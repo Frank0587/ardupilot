@@ -798,6 +798,10 @@ AP_GPS_UBLOX_CFGv2::GnssCfgResult AP_GPS_UBLOX_CFGv2::_send_gnss_cfg()
                 desired_signals &= ~signal_mask;
             }
         } 
+        else {
+            // constellation is disabled, force signal disable
+            desired_signals &= ~signal_mask;
+        }
     };
 
     // Apply the legacy M10 band profile; preserve other modules' band settings.
